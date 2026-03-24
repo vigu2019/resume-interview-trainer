@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 AI Resume & Interview Assistant
 
-## Getting Started
+A powerful, Next.js-based web application designed to help candidates perfectly tailor their resumes to any job description and practice using an interactive, AI-driven Mock Interview room.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **📄 Smart PDF Parsing:** Instantly extracts text from uploaded resumes.
+- **🎯 Resume Tailoring:** Leverages Llama 3 (via Groq) to compare your resume against a target job description, generating a match percentage, missing keywords, and actionable improvement suggestions.
+- **🧠 AI Mock Interviews:** An interactive chat room where an AI acts as a tough-but-fair recruiter to test you.
+- **🎭 Interview Personas:** Choose between **Technical** (Coding/System Design) or **Behavioral** (STAR Method/HR) interviews.
+- **🗣️ Voice Mode (TTS):** Enable the Text-to-Speech toggle to have the AI literally talk to you, simulating a real Zoom interview.
+- **📊 Final Performance Reports:** End the interview at any time to receive a comprehensive, graded markdown report of your performance.
+- **💡 Ideal Answers:** Every time you answer a question, the AI evaluates you and gives you an "Ideal Answer" customized to your exact resume experience.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend:** Next.js (App Router), React, Formidable UI / Framer Motion, Vanilla CSS (Premium Glassmorphism Design)
+- **Backend:** Next.js API Route Handlers
+- **AI Integrations:** Groq API (Llama 3), standardized via the OpenAI SDK wrapper
+- **Utilities:** `pdf2json` for robust Node.js PDF extraction, Browser SpeechSynthesis API
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Getting Started
 
-## Learn More
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create a `.env.local` file and add your extremely fast, free Groq API key:
+   ```env
+   GROQ_API_KEY="gsk_your_key_here"
+   ```
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+5. Open `http://localhost:3000` securely in your browser!
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 💡 Architecture & Context Bridging
+- The application stores your successfully parsed resume and target job context seamlessly in `localStorage`.
+- When you transition into a Mock Interview, this context is securely hydrated into the backend AI system prompt, guaranteeing the interviewer asks you questions specific to *your* actual resume and target role!
